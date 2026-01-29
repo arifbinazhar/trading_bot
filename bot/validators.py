@@ -2,7 +2,7 @@
 import re
 
 def validate_symbol(symbol: str) -> None:
-    """Validates if the provided symbol is a non-empty string and conforms to a basic crypto pair pattern."""
+    
     if not isinstance(symbol, str) or not symbol.strip():
         raise ValueError("Symbol cannot be empty.")
     if not re.fullmatch(r'^[A-Z]{2,}[A-Z]{3,4}$', symbol.strip().upper()):
@@ -26,11 +26,11 @@ def validate_quantity(quantity: float) -> None:
         raise ValueError(f"Invalid quantity: {quantity}. Quantity must be a positive number.")
 
 def validate_price(price: float, order_type: str) -> None:
-    """Validates if the price is a positive number for LIMIT orders. Ignores price for MARKET orders."""
+    """Validates if the price is a positive number for LIMIT orders."""
     if order_type.upper() == 'LIMIT':
         if not isinstance(price, (int, float)) or price <= 0:
             raise ValueError(f"Invalid price: {price}. Price must be a positive number for LIMIT orders.")
     elif order_type.upper() == 'MARKET':
-        pass # Price is not required for MARKET orders
+        pass 
     else:
         raise ValueError(f"Unknown order type: {order_type}. Price validation failed.")

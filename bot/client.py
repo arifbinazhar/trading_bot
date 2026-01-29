@@ -11,7 +11,6 @@ class BinanceClientWrapper:
         self.api_secret = api_secret
 
         try:
-            # Use testnet=True for Binance Futures Testnet
             self.client = Client(api_key, api_secret, testnet=True)
             self.logger.info("Binance Futures Testnet Client initialized successfully.")
         except BinanceRequestException as e:
@@ -41,9 +40,6 @@ class BinanceClientWrapper:
         self.logger.info(f"Making API request: Method={method}, Path={path}, Params={params}")
 
         try:
-            # This is an illustrative example using an internal method for generic signed requests.
-            # In practice, for python-binance, you would typically call specific client methods
-            # like self.client.futures_create_order() or self.client.futures_get_all_orders().
             # This _request_futures method is not part of the public API and may change.
             response = self.client._request_futures(method, path, params)
             self.logger.info(f"API request successful for Path={path}.")

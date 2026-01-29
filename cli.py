@@ -4,8 +4,7 @@ import os
 import sys
 from binance.exceptions import BinanceRequestException
 
-# Add the current directory to sys.path to allow importing local modules
-# This ensures the bot package is discoverable when cli.py is run directly.
+
 if os.getcwd() not in sys.path:
     sys.path.insert(0, os.getcwd())
 
